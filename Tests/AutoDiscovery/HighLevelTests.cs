@@ -102,32 +102,30 @@ namespace DotNotStandard.DependencyInjection.AutoDiscovery.UnitTests
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(InvalidOperationException))]
 		public void DiscoverTypes_WhereEndsWithRepositoryNoExceptionBehaviourSpecified_ThrowsException()
 		{
 			// Arrange
 			IServiceCollection services = new ServiceCollection();
 
 			// Act
-			services.DiscoverTypes()
+			Assert.Throws<InvalidOperationException>(() => services.DiscoverTypes()
 				.Where(new NameEndsWithFilter("Repository"))
 				.AsSimilarlyNamedInterface()
-				.Register();
+				.Register());
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(InvalidOperationException))]
 		public void DiscoverTypes_WhereEndsWithRepositoryWithExceptionsEnabled_ThrowsException()
 		{
 			// Arrange
 			IServiceCollection services = new ServiceCollection();
 
 			// Act
-			services.DiscoverTypes()
+			Assert.Throws<InvalidOperationException>(() => services.DiscoverTypes()
 				.Where(new NameEndsWithFilter("Repository"))
 				.AsSimilarlyNamedInterface()
 				.ThrowingExceptionIfNoServiceTypeIsDiscovered()
-				.Register();
+				.Register());
 		}
 
 		[TestMethod]

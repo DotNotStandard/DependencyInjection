@@ -20,19 +20,17 @@ namespace DotNotStandard.DependencyInjection.AutoDiscovery.UnitTests.Filters
 		#region Constructor
 
 		[TestMethod]
-		[ExpectedException(typeof(ArgumentNullException))]
 		public void Type_InitializedWithStartNull_ThrowsArgumentNullException()
 		{
-			// Arrange
-			IFilter classUnderTest = new NameStartsWithAndEndsWithFilter(null, "Test");
+            // Arrange
+            Assert.Throws<ArgumentNullException>(() => new NameStartsWithAndEndsWithFilter(null, "Test"));
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(ArgumentNullException))]
 		public void Type_InitializedWithEndNull_ThrowsArgumentNullException()
 		{
-			// Arrange
-			IFilter classUnderTest = new NameStartsWithAndEndsWithFilter("Test", null);
+            // Arrange
+            Assert.Throws<ArgumentNullException>(() => new NameStartsWithAndEndsWithFilter("Test", null));
 		}
 
 		#endregion
@@ -40,20 +38,13 @@ namespace DotNotStandard.DependencyInjection.AutoDiscovery.UnitTests.Filters
 		#region Matches
 
 		[TestMethod]
-		[ExpectedException(typeof(ArgumentNullException))]
 		public void Matches_Null_ThrowsArgumentNullException()
 		{
 			// Arrange
 			IFilter classUnderTest = new NameStartsWithAndEndsWithFilter("Start", "End");
-			bool expected = false;
-			bool actual;
 
 			// Act
-			actual = classUnderTest.Matches(null);
-
-			// Assert
-			Assert.AreEqual(expected, actual);
-
+			Assert.Throws<ArgumentNullException>(() => classUnderTest.Matches(null));
 		}
 
 		#region Starts With
